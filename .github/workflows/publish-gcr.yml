@@ -17,7 +17,7 @@ jobs:
   publish-gcr:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -58,7 +58,7 @@ jobs:
           cp "isotc211-${{ steps.version.outputs.version }}-full.gcr" isotc211-full.gcr
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.version.outputs.version }}
           name: "GCR Package v${{ steps.version.outputs.version }}"

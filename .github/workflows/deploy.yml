@@ -16,17 +16,17 @@ jobs:
 
     steps:
       - name: Use Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20.11.0'
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v7
         with:
           ref: staging
       - name: Build
         run: |
           npx @paneron/site-builder@0.0.35 --debug --outdir dist --datadir geolexica
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
   deploy:
@@ -44,4 +44,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
